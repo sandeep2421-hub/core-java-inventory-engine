@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS idempotency_records (id BIGINT PRIMARY KEY AUTO_INCREMENT, idem_key VARCHAR(128) NOT NULL, operation_scope VARCHAR(64) NOT NULL, payload_hash CHAR(64) NOT NULL, response_status INT NOT NULL, response_body TEXT NOT NULL, created_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6), UNIQUE KEY uq_idem_scope_key(operation_scope,idem_key));
+CREATE TABLE IF NOT EXISTS low_stock_alert_log (id BIGINT PRIMARY KEY AUTO_INCREMENT, product_id BIGINT NOT NULL, stock_quantity INT NOT NULL, detected_at TIMESTAMP(6) NOT NULL);

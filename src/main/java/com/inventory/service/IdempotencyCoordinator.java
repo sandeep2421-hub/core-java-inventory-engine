@@ -1,0 +1,3 @@
+package com.inventory.service;import java.util.concurrent.*;import java.util.*;
+/** In-memory companion used by infrastructure-independent tests; MySQL uses IdempotencyDAO's unique key. */
+public final class IdempotencyCoordinator{public record Result(boolean replay,String body){}private final ConcurrentMap<String,Entry> entries=new ConcurrentHashMap<>();public Result claim(String scope,String key,String hash,String body){Entry fresh=new Entry(hash,body);Entry old=entries.putIfAbsent(scope+"\u0000"+key,fresh);if(old==null)return new Result(false,body);if(!old.hash.equals(hash))throw new ServiceExceptions.IdempotencyMismatchException("Payload differs");return new Result(true,old.body);}private record Entry(String hash,String body){}}

@@ -1,0 +1,2 @@
+package com.inventory.security; import java.nio.charset.StandardCharsets;import java.security.MessageDigest;import com.inventory.service.ServiceExceptions;
+public final class Authenticator{private final byte[] expected;public Authenticator(String token){expected=token.getBytes(StandardCharsets.UTF_8);}public void require(String auth){if(expected.length==0||auth==null||!auth.startsWith("Bearer ")||!MessageDigest.isEqual(expected,auth.substring(7).getBytes(StandardCharsets.UTF_8)))throw new ServiceExceptions.UnauthorizedException("Missing or invalid credentials");}}

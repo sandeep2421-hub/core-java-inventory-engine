@@ -1,0 +1,1 @@
+package com.inventory.model; public record AdjustmentResult(Product product,StockTransaction transaction){public String json(){return "{\"id\":"+product.id()+",\"stockQuantity\":"+product.stockQuantity()+",\"version\":"+product.version()+"}";}}
